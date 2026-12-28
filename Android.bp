@@ -1,0 +1,554 @@
+//
+// SPDX-FileCopyrightText: 2026 The PixelOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Proprietary system/system_ext QTI IMS, Telephony, and Location blobs
+// extracted from Motorola Razr Fold (blanc / XT2651-4, W3WBC36.36-44-7).
+//
+
+soong_namespace {
+}
+
+// QTI IMS / Telephony / Location APKs
+
+android_app_import {
+    name: "ims",
+    owner: "motorola",
+    apk: "proprietary/system_ext/priv-app/ims/ims.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "ims-ext-common",
+        "ims_ext_common.xml",
+        "qti-telephony-hidl-wrapper",
+        "qti_telephony_hidl_wrapper.xml",
+        "qti-telephony-utils",
+        "qti_telephony_utils.xml",
+        "moto-telephony",
+        "moto-ims-ext",
+        "libimscamera_jni",
+        "libimsmedia_jni",
+        "lib-imsvt",
+        "lib-imsvideocodec",
+        "lib-imsvtextutils",
+        "lib-imsvtutils",
+        "libdiag_system",
+        "vendor.qti.diaghal@1.0",
+        "vendor.qti.diaghal-V1-ndk",
+        "vendor.qti.ImsRtpService-V1-ndk",
+        "vendor.qti.ImsRtpService-V2-ndk",
+        "vendor.qti.imsrtpservice@3.0",
+        "vendor.qti.imsrtpservice@3.1",
+    ],
+}
+
+android_app_import {
+    name: "qcrilmsgtunnel",
+    owner: "motorola",
+    apk: "proprietary/system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "QtiTelephony",
+    owner: "motorola",
+    apk: "proprietary/system_ext/priv-app/QtiTelephony/QtiTelephony.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "extphonelib",
+        "qcrilhook",
+        "qti-telephony-hidl-wrapper",
+        "qti-telephony-utils",
+    ],
+}
+
+android_app_import {
+    name: "QtiTelephonyService",
+    owner: "motorola",
+    apk: "proprietary/system_ext/app/QtiTelephonyService/QtiTelephonyService.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "DynamicDDSService",
+    owner: "motorola",
+    apk: "proprietary/system_ext/app/DynamicDDSService/DynamicDDSService.apk",
+    certificate: "platform",
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+android_app_import {
+    name: "com.qualcomm.location",
+    owner: "motorola",
+    apk: "proprietary/system_ext/priv-app/com.qualcomm.location/com.qualcomm.location.apk",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Prebuilt shared Java libraries required by QTI / Moto IMS APKs
+
+dex_import {
+    name: "qcrilhook",
+    owner: "motorola",
+    jars: ["proprietary/system_ext/framework/qcrilhook.jar"],
+    system_ext_specific: true,
+}
+
+dex_import {
+    name: "com.qti.location.sdk",
+    owner: "motorola",
+    jars: ["proprietary/system_ext/framework/com.qti.location.sdk.jar"],
+    system_ext_specific: true,
+}
+
+dex_import {
+    name: "moto-telephony",
+    owner: "motorola",
+    jars: ["proprietary/system/framework/moto-telephony.jar"],
+}
+
+dex_import {
+    name: "moto-ims-ext",
+    owner: "motorola",
+    jars: ["proprietary/system/framework/moto-ims-ext.jar"],
+}
+
+// Prebuilt native libraries (system)
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.diaghal-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system/lib64/vendor.qti.diaghal-V1-ndk.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+}
+
+// Prebuilt native libraries (system_ext)
+
+cc_prebuilt_library_shared {
+    name: "libimscamera_jni",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libimscamera_jni.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libimsmedia_jni",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libimsmedia_jni.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "lib-imsvt",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/lib-imsvt.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "lib-imsvideocodec",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/lib-imsvideocodec.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "lib-imsvtextutils",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/lib-imsvtextutils.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "lib-imsvtutils",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/lib-imsvtutils.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdiag_system",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libdiag_system.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdiag_system.qti",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libdiag_system.qti.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.diaghal@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.qti.diaghal@1.0.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ImsRtpService-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.qti.ImsRtpService-V1-ndk.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ImsRtpService-V2-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.imsrtpservice@3.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.qti.imsrtpservice@3.0.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.imsrtpservice@3.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/vendor.qti.imsrtpservice@3.1.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.factory@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.factory@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.factory@1.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.factory@1.1.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.factory@2.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.factory@2.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.factory@2.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.factory@2.1.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.factory@2.2",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.factory@2.2.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.factoryaidlservice-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.factoryaidlservice-V1-ndk.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.connection@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.connection@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.connectionaidlservice-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.connectionaidlservice-V1-ndk.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.callinfo@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.callinfo@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.callcapability@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.callcapability@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.callcapabilityaidlservice-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.callcapabilityaidlservice-V1-ndk.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.configservice@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.configservice@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.configservice@1.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.configservice@1.1.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.configaidlservice-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.configaidlservice-V1-ndk.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsconfig@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsconfig@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsconfig@1.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsconfig@1.1.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsconfig@2.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsconfig@2.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsconfig@2.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsconfig@2.1.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcssip@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcssip@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcssip@1.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcssip@1.1.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcssip@1.2",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcssip@1.2.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcssipaidlservice-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcssipaidlservice-V1-ndk.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsuce@1.0",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsuce@1.0.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsuce@1.1",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsuce@1.1.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsuce@1.2",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsuce@1.2.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+cc_prebuilt_library_shared {
+    name: "vendor.qti.ims.rcsuceaidlservice-V1-ndk",
+    owner: "motorola",
+    strip: { none: true },
+    target: { android_arm64: { srcs: ["proprietary/system_ext/lib64/vendor.qti.ims.rcsuceaidlservice-V1-ndk.so"] } },
+    compile_multilib: "64", check_elf_files: false, prefer: true, system_ext_specific: true,
+}
+
+// Prebuilt stock Android 16 (202504) SELinux CILs for merged recovery policy
+filegroup {
+    name: "blanc_plat_pub_versioned_cil",
+    srcs: ["prebuilt/selinux/plat_pub_versioned.cil"],
+    visibility: ["//visibility:public"],
+}
+
+filegroup {
+    name: "blanc_vendor_sepolicy_cil",
+    srcs: ["prebuilt/selinux/vendor_sepolicy.cil"],
+    visibility: ["//visibility:public"],
+}
+
+filegroup {
+    name: "blanc_odm_sepolicy_cil",
+    srcs: ["prebuilt/selinux/odm_sepolicy.cil"],
+    visibility: ["//visibility:public"],
+}
