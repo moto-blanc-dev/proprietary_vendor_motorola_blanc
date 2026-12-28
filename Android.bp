@@ -110,6 +110,19 @@ android_app_import {
     },
 }
 
+android_app_import {
+    name: "EuiccGoogle",
+    owner: "google",
+    apk: "proprietary/product/priv-app/EuiccGoogle/EuiccGoogle.apk",
+    preprocessed: true,
+    presigned: true,
+    privileged: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
 // Prebuilt shared Java libraries required by QTI / Moto IMS APKs
 
 dex_import {

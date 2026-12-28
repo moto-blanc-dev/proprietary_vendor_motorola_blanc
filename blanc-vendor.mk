@@ -13,6 +13,7 @@ PRODUCT_PACKAGES += \
     QtiTelephonyService \
     DynamicDDSService \
     com.qualcomm.location \
+    EuiccGoogle \
     qcrilhook \
     com.qti.location.sdk \
     moto-telephony \
